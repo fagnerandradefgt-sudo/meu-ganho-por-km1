@@ -28,7 +28,9 @@ jobs:
 
       - name: Construir aplicativo
         run: gradle assembleDebug
-
+        
+      - name: Verificar APK
+        run: ls -lh app/build/outputs/apk/debug/
       - name: Salvar aplicativo
         uses: actions/upload-artifact@v4
         with:
