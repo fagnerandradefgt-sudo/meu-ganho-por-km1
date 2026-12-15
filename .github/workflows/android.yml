@@ -18,9 +18,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
+     
       - name: Configurar Android
-        uses: android-actions/setup-android@v3
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+    
 
       - name: Dar permissão ao Gradle
         run: chmod +x gradlew
