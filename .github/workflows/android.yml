@@ -1,3 +1,4 @@
+
 name: Construir aplicativo Android
 
 on:
@@ -18,15 +19,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-     
-            - name: Configurar Android
+
+      - name: Configurar Android
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
-    
+
+      - name: Instalar componentes Android
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Dar permissão ao Gradle
         run: chmod +x gradlew
